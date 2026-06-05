@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Line Den Den Mushi Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- PeerJS for WebRTC Peer-to-Peer Connections -->
+    <script src="https://unpkg.com/peerjs@1.5.1/dist/peerjs.min.js"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo-area">
+                <h1>🏴‍☠️ Grand Line Den Den Mushi 🏴‍☠️</h1>
+                <p>Peer-to-Peer Pirate Communications</p>
+            </div>
+            <div class="character-soundboard">
+                <button onclick="playVoice('Luffy')">🍖 Luffy Voice</button>
+                <button onclick="playVoice('Zoro')">⚔️ Zoro Voice</button>
+                <button onclick="playVoice('Nami')">🍊 Nami Voice</button>
+                <button onclick="playVoice('Sanji')">🚬 Sanji Voice</button>
+            </div>
+        </header>
+
+        <div class="main-layout">
+            <!-- Left Panel: Connection & Video -->
+            <div class="panel left-panel">
+                <div class="bounty-box connection-box">
+                    <h3>Your Pirate ID</h3>
+                    <div class="id-display">
+                        <span id="my-id">Loading...</span>
+                        <button onclick="copyMyId()"><i class="fas fa-copy"></i></button>
+                    </div>
+                    
+                    <h3>Connect to Nakama</h3>
+                    <div class="connect-form">
+                        <input type="text" id="peer-id-input" placeholder="Enter Nakama's ID...">
+                        <button id="connect-btn" class="action-btn">Connect</button>
+                    </div>
+                    <div id="connection-status">Status: 🔴 Offline</div>
+                </div>
+
+                <div class="bounty-box video-box">
+                    <h3>Visual Den Den Mushi (Video)</h3>
+                    <div class="video-container">
+                        <video id="remote-video" autoplay playsinline></video>
+                        <video id="local-video" autoplay playsinline muted></video>
+                    </div>
+                    <div class="video-controls">
+                        <button id="call-btn" class="action-btn" disabled><i class="fas fa-video"></i> Start Call</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Middle Panel: Chat & Voice Messages -->
+            <div class="panel middle-panel">
+                <div class="bounty-box chat-box">
+                    <h3>Pirate Log (Chat)</h3>
+                    <div id="chat-messages" class="messages-area"></div>
+                    <div class="chat-controls">
+                        <input type="text" id="chat-input" placeholder="Type a message..." disabled>
+                        
+                        <button id="record-btn" class="icon-btn" disabled title="Hold to record voice message">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                        
+                        <button id="send-btn" class="action-btn" disabled>Send</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Mini Game -->
+            <div class="panel right-panel">
+                <div class="bounty-box game-box">
+                    <h3>Pirate Tic-Tac-Toe</h3>
+                    <p class="game-info" id="game-status">Connect to a peer to play!</p>
+                    <div class="tic-tac-toe" id="board">
+                        <div class="cell" data-index="0"></div>
+                        <div class="cell" data-index="1"></div>
+                        <div class="cell" data-index="2"></div>
+                        <div class="cell" data-index="3"></div>
+                        <div class="cell" data-index="4"></div>
+                        <div class="cell" data-index="5"></div>
+                        <div class="cell" data-index="6"></div>
+                        <div class="cell" data-index="7"></div>
+                        <div class="cell" data-index="8"></div>
+                    </div>
+                    <button id="reset-game-btn" class="action-btn" style="display:none; margin-top:10px; width: 100%;">Rematch</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
