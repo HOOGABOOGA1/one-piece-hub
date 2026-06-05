@@ -1,0 +1,352 @@
+@import url('https://fonts.googleapis.com/css2?family=Pirata+One&family=Roboto:wght@400;700&display=swap');
+
+:root {
+    --wood-light: #d4a373;
+    --wood-base: #bc6c25;
+    --wood-dark: #603808;
+    --paper-color: #f4e3c5;
+    --marine-blue: #1d3557;
+    --strawhat-red: #e63946;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+    background-color: #2b2b2b;
+    background-image: url('https://www.transparenttextures.com/patterns/wood-pattern.png'); /* Subtle wood grain */
+    color: #333;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    width: 95%;
+    max-width: 1400px;
+    height: 95vh;
+    margin-top: 2.5vh;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+header {
+    background-color: var(--wood-dark);
+    color: var(--wood-light);
+    padding: 15px 30px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 4px solid var(--wood-base);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+header h1 {
+    font-family: 'Pirata One', cursive;
+    margin: 0;
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+}
+
+header p {
+    margin: 5px 0 0 0;
+    font-size: 0.9rem;
+    color: #f4e3c5;
+}
+
+.character-soundboard button {
+    background-color: var(--wood-base);
+    color: white;
+    border: 2px solid var(--wood-light);
+    padding: 8px 12px;
+    margin-left: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.character-soundboard button:hover {
+    background-color: var(--wood-light);
+    color: var(--wood-dark);
+}
+
+.main-layout {
+    display: flex;
+    gap: 15px;
+    flex: 1;
+    min-height: 0; /* Important for flex children scrolling */
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.left-panel { flex: 1; }
+.middle-panel { flex: 1.5; }
+.right-panel { flex: 1; }
+
+.bounty-box {
+    background-color: var(--paper-color);
+    border: 3px solid var(--wood-dark);
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.1), 0 4px 8px rgba(0,0,0,0.3);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.bounty-box::before {
+    content: '';
+    position: absolute;
+    top: 5px; left: 5px; right: 5px; bottom: 5px;
+    border: 1px dashed var(--wood-base);
+    pointer-events: none;
+}
+
+.bounty-box h3 {
+    font-family: 'Pirata One', cursive;
+    font-size: 1.8rem;
+    margin-top: 0;
+    margin-bottom: 15px;
+    text-align: center;
+    color: var(--wood-dark);
+    text-shadow: 1px 1px 0px rgba(255,255,255,0.5);
+    z-index: 1;
+}
+
+/* Connection Box */
+.id-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px solid var(--wood-base);
+    margin-bottom: 20px;
+    font-family: monospace;
+    font-size: 1.1rem;
+    z-index: 1;
+}
+
+.id-display button {
+    margin-left: 10px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--wood-dark);
+    font-size: 1.2rem;
+}
+
+.connect-form {
+    display: flex;
+    gap: 5px;
+    z-index: 1;
+}
+
+input[type="text"] {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid var(--wood-base);
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.action-btn {
+    background-color: var(--marine-blue);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: background 0.2s;
+    z-index: 1;
+}
+
+.action-btn:hover:not(:disabled) {
+    background-color: #2a4b7a;
+}
+
+.action-btn:disabled {
+    background-color: #888;
+    cursor: not-allowed;
+}
+
+#connection-status {
+    text-align: center;
+    margin-top: 15px;
+    font-weight: bold;
+    z-index: 1;
+}
+
+/* Video Box */
+.video-box { flex: 1; }
+
+.video-container {
+    flex: 1;
+    background: #000;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    min-height: 200px;
+    z-index: 1;
+    border: 2px solid var(--wood-dark);
+}
+
+#remote-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#local-video {
+    width: 30%;
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    border: 2px solid var(--wood-light);
+    border-radius: 4px;
+    object-fit: cover;
+    z-index: 2;
+}
+
+.video-controls {
+    margin-top: 10px;
+    text-align: center;
+    z-index: 1;
+}
+
+/* Chat Box */
+.chat-box { flex: 1; }
+
+.messages-area {
+    flex: 1;
+    background: rgba(255,255,255,0.7);
+    border: 1px solid var(--wood-base);
+    border-radius: 4px;
+    padding: 10px;
+    overflow-y: auto;
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 1;
+}
+
+.message {
+    padding: 8px 12px;
+    border-radius: 12px;
+    max-width: 80%;
+    word-wrap: break-word;
+}
+
+.message.self {
+    align-self: flex-end;
+    background-color: var(--wood-light);
+    color: var(--wood-dark);
+    border-bottom-right-radius: 2px;
+}
+
+.message.peer {
+    align-self: flex-start;
+    background-color: white;
+    border: 1px solid #ccc;
+    border-bottom-left-radius: 2px;
+}
+
+.message.system {
+    align-self: center;
+    background-color: transparent;
+    color: #666;
+    font-size: 0.85rem;
+    font-style: italic;
+}
+
+.chat-controls {
+    display: flex;
+    gap: 5px;
+    z-index: 1;
+}
+
+.icon-btn {
+    background-color: var(--strawhat-red);
+    color: white;
+    border: none;
+    width: 40px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: transform 0.1s;
+}
+
+.icon-btn:active:not(:disabled) {
+    transform: scale(0.9);
+}
+.icon-btn:disabled {
+    background-color: #888;
+    cursor: not-allowed;
+}
+.icon-btn.recording {
+    background-color: #e63946;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(230, 57, 70, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(230, 57, 70, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(230, 57, 70, 0); }
+}
+
+audio {
+    max-width: 100%;
+    height: 30px;
+    margin-top: 5px;
+}
+
+/* Game Box */
+.game-info {
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    z-index: 1;
+}
+
+.tic-tac-toe {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 100px);
+    gap: 5px;
+    background-color: var(--wood-dark);
+    padding: 5px;
+    border-radius: 4px;
+    z-index: 1;
+}
+
+.cell {
+    background-color: var(--paper-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3rem;
+    cursor: pointer;
+    user-select: none;
+    font-family: 'Pirata One', cursive;
+}
+
+.cell:hover {
+    background-color: white;
+}
+
+.cell.strawhat { color: var(--strawhat-red); }
+.cell.marine { color: var(--marine-blue); }
+
+.cell.disabled { pointer-events: none; }
